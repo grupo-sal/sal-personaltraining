@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap",
       },
       { rel: "canonical", href: "https://www.salpersonaltraining.pt/" },
     ],
@@ -99,6 +99,17 @@ function Index() {
         const plan = tab.getAttribute("data-plan");
         document.querySelectorAll<HTMLElement>("[data-plan-group]").forEach((group) => {
           group.classList.toggle("active", group.getAttribute("data-plan-group") === plan);
+        });
+      });
+    });
+
+    const svcTabs = document.querySelectorAll<HTMLButtonElement>(".svcb-tab");
+    svcTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-svc");
+        svcTabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+        document.querySelectorAll<HTMLElement>("[data-svc-panel]").forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-svc-panel") !== target;
         });
       });
     });
